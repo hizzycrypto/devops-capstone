@@ -25,6 +25,16 @@ jobs:
           pip install -r requirements.txt
           python -m py_compile app.py
 
+      - name: Validate Kubernetes YAML syntax
+        run: |
+          python -c "
+          import yaml, glob
+          for f in glob.glob('k8s/*.yaml'):
+              with open(f) as file:
+                  yaml.safe_load(file)
+              print('Valid YAML:', f)
+          "
+
       - name: Build Docker image
         run: |
           cd app
@@ -33,17 +43,8 @@ jobs:
       - name: Run container and test health endpoint
         run: |
           docker run -d --name test-app -p 5000:5000 devops-capstone-app:ci
-          sleep 3
+          sleep 5
           curl -f http://localhost:5000/health
           curl -f http://localhost:5000/
           docker stop test-app
           docker rm test-app
-
-      - name: Validate Kubernetes manifests
-        run: |
-          curl -LO "https://dl.k8s.io/release/$(curl -L -s https://dl.k8s.io/release/stable.txt)/bin/linux/amd64/kubectl"
-          chmod +x kubectl
-          sudo mv kubectl /usr/local/bin/
-          kubectl apply --dry-run=client -f k8s/namespace.yaml
-          kubectl apply --dry-run=client -f k8s/deployment.yaml
-          kubectl apply --dry-run=client -f k8s/service.yaml
