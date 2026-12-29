@@ -23,3 +23,12 @@ docker run -d --name capstone-test -p 5000:5000 devops-capstone-app:latest
 curl http://localhost:5000/
 curl http://localhost:5000/health
 curl http://localhost:5000/metrics
+
+## Monitoring
+
+Prometheus + Grafana stack runs locally via Docker Compose in `monitoring/`.
+
+### Start monitoring stack
+```bash
+cd monitoring
+docker compose up -d
