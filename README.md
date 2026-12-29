@@ -1,3 +1,5 @@
+![CI ://github.com/hizzycrypto/devops-capstone/actions/workflows/ci.yml/badge.svg)
+
 # DevOps Capstone Project
 
 End-to-end DevOps project demonstrating:
