@@ -27,6 +27,7 @@ jobs:
 
       - name: Validate Kubernetes YAML syntax
         run: |
+          pip install pyyaml
           python -c "
           import yaml, glob
           for f in glob.glob('k8s/*.yaml'):
