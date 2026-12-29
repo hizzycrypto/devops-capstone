@@ -1,4 +1,4 @@
-![CI Pipeline](https://github.com/hizzycrypto/ds/workflows/ci.yml/badge.svg))
+![CI Pipeline](https://github.com/hizzycrypto/devops-capstone/actions/workflows/ci.yml/badge.svg)
 
 # DevOps Capstone Project
 
